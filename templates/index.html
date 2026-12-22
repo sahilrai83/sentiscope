@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SentiScope by Sahil Rai</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1effa;color:#211b45;font:16px/1.5 Verdana,sans-serif}
+main{max-width:760px;margin:auto;padding:32px 16px}
+h1{font:700 2.6rem Georgia,serif;margin:0}
+textarea{width:100%;height:180px;padding:12px;border:2px solid #211b45;font:inherit}
+button{margin-top:12px;padding:12px 24px;border:0;background:#4a32b8;color:#fff;font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #e8a100}
+.bar{display:flex;height:20px;margin:8px 0}
+.Positive{background:#a8e6b0}.Neutral{background:#ddd}.Negative{background:#ffb4ac}
+li{margin:8px 0;padding:10px 12px;list-style:none;color:#111;overflow-wrap:anywhere}
+ul{padding:0}
+footer{margin-top:40px}
+</style>
+</head>
+<body>
+<main>
+<h1>SentiScope</h1>
+<p>Paste product or movie reviews in English, one per line.</p>
+<form method="post">
+  <label for="t">Reviews</label>
+  <textarea id="t" name="text" required>{{ text }}</textarea>
+  <button>Analyse reviews</button>
+</form>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if rows %}
+<h2>Results</h2>
+<p>{% for k, v in counts.items() %}{{ k }}: {{ v }}&emsp;{% endfor %}</p>
+<div class="bar">{% for k, v in counts.items() %}<span class="{{ k }}" style="flex:{{ v }}"></span>{% endfor %}</div>
+<ul>
+{% for r in rows %}<li class="{{ r.label }}"><strong>{{ r.label }} ({{ "%.2f"|format(r.score) }})</strong><br>{{ r.text }}</li>{% endfor %}
+</ul>
+{% endif %}
+<footer>Developed by Sahil Rai</footer>
+</main>
+</body>
+</html>
